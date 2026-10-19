@@ -3,7 +3,7 @@
 Pyxis builds as a **static library** (`Pyxis`) with CMake, and dependencies come from **vcpkg** in manifest mode. The repo has **no executable target and no submodules**. To run anything, you need a game that links the engine, such as Pyxel.
 
 ## Prerequisites
-- **CMake â‰¥ 3.28** (presets file version 8)
+- **CMake ≥ 3.28** (presets file version 8)
 - **Ninja**, which every preset uses as the generator
 - A **C++23** compiler. The code uses `std::format`, `<bit>`, and `<span>`. The Linux presets select `clang`/`clang++`.
 - **vcpkg** (https://github.com/microsoft/vcpkg). `CMakeLists.txt` picks a toolchain automatically, in this order:
@@ -13,11 +13,11 @@ Pyxis builds as a **static library** (`Pyxis`) with CMake, and dependencies come
   4. Otherwise, pass `-DCMAKE_TOOLCHAIN_FILE=...` yourself.
 - A GPU and driver that SDL3 GPU supports (Vulkan / D3D12 / Metal). SDL3 is built with the `vulkan` feature.
 
-## Dependencies (`vcpkg.json`, baseline `39344dffâ€¦`)
+## Dependencies (`vcpkg.json`, baseline `39344dff…`)
 | Package | Used for |
 |---|---|
 | `sdl3` (features `vulkan`; Linux: `wayland`, `dbus`, `ibus`) | window, input, GPU, app callbacks |
-| `sdl3-shadercross` | runtime HLSL â†’ SPIR-V â†’ backend shader compilation |
+| `sdl3-shadercross` | runtime HLSL → SPIR-V → backend shader compilation |
 | `sdl3-image` | PNG texture loading |
 | `sdl3-ttf` | font rasterization |
 | `entt` | ECS |
@@ -80,4 +80,5 @@ cmake --build --preset x64-Debug
 - Asset paths are **relative to the working directory**: `assets/shaders/*.hlsl` and `assets/textures/white.png`. Engine assets aren't installed; the game keeps copies (see above).
 - On Linux, the engine sets the SDL video-driver hint to `x11`. The `SDL_VIDEO_DRIVER` environment variable overrides it, e.g. `SDL_VIDEO_DRIVER=wayland`.
 - Audio init is optional: the engine keeps running without an audio device.
-- `steam_appid.txt` exists but is empty, and `.gitignore` excludes `src/Steam/`. TODO: confirm the Steam plans.
+- **(PR #2)** The GPU device runs in debug (validation) mode only in Debug builds. Set `PYXIS_GPU_DEBUG=1` or `=0` to override.
+- To build the newest renderer API, check out the open PR branch: `git checkout AgentAssist` (PR #2, not merged). A game built against it also needs the matching Pyxel `AgentAssist` changes.
