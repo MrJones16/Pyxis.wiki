@@ -31,6 +31,7 @@
 - [[Build and Setup]]
 - [[Architecture]]
 - [[Gameplay Systems]]
+- [[Diagrams]]
 
 ## Credits
 The Aseprite font comes from David Capello (converted to TTF), per the README.
